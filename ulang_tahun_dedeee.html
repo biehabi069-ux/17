@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff0f5" />
+  <title>Untuk Dedeee kuhh — Selamat Ulang Tahun!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+    :root {
+      --pink: #e879a5;
+      --deep-pink: #bf477d;
+      --rose: #f5b8cd;
+      --cream: #fff9f5;
+      --ink: #63394d;
+      --muted: #956d7f;
+      --gold: #f3c66b;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 25%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+        linear-gradient(135deg, #fff4f7 0%, #ffe4ed 48%, #fff6e9 100%);
+    }
+
+    button { font: inherit; }
+    .screen {
+      min-height: 100vh;
+      width: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 34px 18px;
+      position: relative;
+      isolation: isolate;
+    }
+    .screen.active { display: flex; animation: screenIn .8s ease both; }
+    @keyframes screenIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sparkle-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .sparkle-bg span { position: absolute; color: rgba(191,71,125,.34); animation: float 6s ease-in-out infinite; }
+    .sparkle-bg span:nth-child(1) { left: 10%; top: 16%; font-size: 24px; }
+    .sparkle-bg span:nth-child(2) { right: 12%; top: 20%; font-size: 30px; animation-delay: -2s; }
+    .sparkle-bg span:nth-child(3) { left: 17%; bottom: 17%; font-size: 20px; animation-delay: -3s; }
+    .sparkle-bg span:nth-child(4) { right: 16%; bottom: 14%; font-size: 25px; animation-delay: -1s; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(12deg); } }
+
+    .intro-card, .birthday-card {
+      width: min(100%, 590px);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.88);
+      background: rgba(255,255,255,.77);
+      backdrop-filter: blur(14px);
+      border-radius: 30px;
+      box-shadow: 0 22px 70px rgba(164,79,117,.15);
+      padding: clamp(28px, 6vw, 52px);
+    }
+    .eyebrow { color: var(--deep-pink); text-transform: uppercase; letter-spacing: .19em; font-size: 11px; font-weight: 700; }
+    h1, h2 { font-family: 'Playfair Display', Georgia, serif; }
+    .intro-card h1 { font-size: clamp(38px, 8vw, 60px); line-height: 1.08; margin: 13px 0; color: #9d416d; }
+    .intro-card p { color: var(--muted); line-height: 1.8; margin: 12px auto 26px; max-width: 420px; }
+    .envelope-wrap { margin: 26px auto 30px; width: 150px; height: 115px; position: relative; filter: drop-shadow(0 12px 13px rgba(181,80,124,.18)); }
+    .envelope { position: absolute; inset: 20px 0 0; background: #f4abc5; border-radius: 8px; overflow: hidden; }
+    .envelope:before, .envelope:after { content: ''; position: absolute; bottom: 0; width: 0; height: 0; border-style: solid; }
+    .envelope:before { left: 0; border-width: 55px 75px 0 0; border-color: transparent #e98fb2 transparent transparent; }
+    .envelope:after { right: 0; border-width: 55px 0 0 75px; border-color: transparent transparent transparent #efa0bd; }
+    .flap { position: absolute; top: 20px; left: 0; width: 0; height: 0; border-left: 75px solid transparent; border-right: 75px solid transparent; border-top: 58px solid #f8c4d5; transform-origin: top; z-index: 2; }
+    .heart-seal { position: absolute; z-index: 3; top: 54px; left: 61px; color: #fff8fb; font-size: 28px; text-shadow: 0 2px 5px #c76891; }
+
+    .primary-btn, .secondary-btn, .firework-btn {
+      border: 0; border-radius: 999px; padding: 14px 24px; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      font-weight: 700;
+    }
+    .primary-btn, .firework-btn { color: white; background: linear-gradient(135deg, #e879a5, #bd4c80); box-shadow: 0 10px 22px rgba(191,71,125,.22); }
+    .primary-btn:hover, .firework-btn:hover, .secondary-btn:hover { transform: translateY(-3px); box-shadow: 0 13px 26px rgba(191,71,125,.25); }
+    .secondary-btn { color: #a44873; background: #fff; border: 1px solid #f3c6d7; }
+    .music-control { position: fixed; z-index: 20; top: 16px; right: 16px; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.8); color: #a44873; border-radius: 999px; padding: 10px 14px; cursor: pointer; box-shadow: 0 5px 20px rgba(164,79,117,.12); font-size: 13px; }
+
+    .cake-stage { width: min(100%, 650px); text-align: center; }
+    .cake-stage h2 { color: #9d416d; font-size: clamp(32px, 6vw, 46px); margin: 5px 0 8px; }
+    .cake-stage .hint { color: var(--muted); margin: 0 0 12px; line-height: 1.7; }
+    .cake-scene { height: 300px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .cake { width: 240px; height: 150px; position: relative; margin-top: 80px; }
+    .cake-top { position: absolute; top: 0; left: 0; width: 240px; height: 58px; border-radius: 50%; background: #ffe7ed; border: 5px solid #fff6f8; z-index: 3; }
+    .cake-body { position: absolute; top: 27px; left: 8px; width: 224px; height: 102px; background: linear-gradient(90deg, #ed9ab8, #f5b6ca 50%, #e98eaf); border-radius: 0 0 20px 20px; box-shadow: inset 0 -12px rgba(190,74,121,.12); }
+    .icing { position: absolute; top: 21px; left: 8px; width: 224px; height: 34px; z-index: 4; border-radius: 50%; background: #fff8fa; }
+    .icing:after { content: ''; position: absolute; left: 20px; right: 20px; top: 16px; height: 25px; background: radial-gradient(ellipse at top, #fff8fa 0 60%, transparent 62%); }
+    .cake-base { position: absolute; bottom: 0; left: -16px; width: 272px; height: 18px; border-radius: 50%; background: #d98aaa; box-shadow: 0 8px 0 rgba(139,66,99,.12); }
+    .sprinkle { position: absolute; z-index: 5; width: 7px; height: 3px; border-radius: 3px; background: #f2c86c; transform: rotate(28deg); }
+    .s1 { top: 48px; left: 54px; } .s2 { top: 58px; left: 103px; background: #fff; } .s3 { top: 45px; right: 54px; background: #c76e98; } .s4 { top: 88px; left: 75px; background: #fff1a8; } .s5 { top: 99px; right: 64px; background: #fff; }
+    .candle { position: absolute; z-index: 7; width: 13px; height: 72px; top: -61px; left: 113px; border-radius: 5px 5px 2px 2px; background: repeating-linear-gradient(135deg, #fff 0 7px, #e879a5 7px 13px); box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
+    .wick { position: absolute; top: -8px; left: 5px; width: 3px; height: 10px; border-radius: 3px; background: #6d4755; }
+    .flame { position: absolute; top: -35px; left: -3px; width: 19px; height: 28px; background: radial-gradient(ellipse at 50% 70%, #fffbd0 0 18%, #ffd66f 38%, #ff9a45 72%, rgba(255,130,48,0) 74%); border-radius: 50% 50% 45% 45%; transform-origin: 50% 90%; filter: drop-shadow(0 0 9px rgba(255,165,64,.85)); animation: flicker .7s ease-in-out infinite alternate; }
+    @keyframes flicker { from { transform: rotate(-5deg) scale(.95); } to { transform: rotate(5deg) scale(1.08); } }
+    .flame.off { display: none; }
+    .cake-glow { position: absolute; width: 310px; height: 160px; bottom: 13px; border-radius: 50%; background: rgba(255,255,255,.45); filter: blur(22px); z-index: -1; }
+    .cake-actions { margin-top: 0; }
+    .cake-actions p { min-height: 24px; color: var(--deep-pink); font-size: 14px; }
+
+    .final-card { width: min(100%, 660px); }
+    .birthday-card { width: 100%; padding: clamp(24px, 5vw, 42px); }
+    .photo-frame { width: min(100%, 300px); height: 300px; margin: 0 auto 22px; padding: 8px; border-radius: 24px; background: linear-gradient(135deg, #f4b6cc, #f5d89b); box-shadow: 0 13px 28px rgba(164,79,117,.16); transform: rotate(-1deg); }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block; background: linear-gradient(145deg, #ffe4ed, #fff7e9); }
+    .photo-placeholder { display: none; height: 100%; border-radius: 18px; background: linear-gradient(145deg, #ffe4ed, #fff7e9); color: #a44873; align-items: center; justify-content: center; flex-direction: column; gap: 8px; padding: 18px; font-size: 14px; }
+    .photo-placeholder strong { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; }
+    .birthday-card h1 { margin: 9px 0 8px; color: #a33f70; font-size: clamp(34px, 7vw, 49px); line-height: 1.1; }
+    .age { display: inline-block; margin: 5px 0 14px; padding: 8px 17px; border-radius: 999px; color: #a44873; background: #ffe7ef; border: 1px solid #f6c7d8; font-weight: 700; }
+    .date-line { color: #a16c84; font-size: 13px; letter-spacing: .04em; margin: 0 0 18px; }
+    .wish { color: #795166; line-height: 1.9; margin: 0 auto; max-width: 510px; font-size: 15px; }
+    .signature { color: #b34d7b; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; margin: 21px 0 24px; }
+    .final-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .upload-label { display: inline-flex; align-items: center; cursor: pointer; }
+    #photoPicker { display: none; }
+    .tiny-note { color: #a77d90; font-size: 11px; margin-top: 18px; }
+
+    #fireworksCanvas { position: fixed; inset: 0; z-index: 15; width: 100%; height: 100%; pointer-events: none; }
+    .firework-btn { position: relative; z-index: 16; margin-top: 22px; padding: 15px 25px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      .screen { padding: 28px 14px; }
+      .cake-scene { transform: scale(.84); transform-origin: center center; height: 265px; margin: -4px 0; }
+      .photo-frame { height: 260px; width: min(100%, 260px); }
+      .music-control { top: 10px; right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Simpan lagu sebagai lagu.mp3 di folder yang sama dengan file HTML ini. -->
+  <audio id="birthdayMusic" src="lagu.mp3" autoplay loop preload="auto"></audio>
+  <button class="music-control" id="musicToggle" type="button" aria-label="Aktifkan atau matikan musik">♫ Musik</button>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <main>
+    <section class="screen active" id="introScreen">
+      <div class="sparkle-bg" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>♡</span></div>
+      <div class="intro-card">
+        <div class="eyebrow">A little surprise for you</div>
+        <h1>Untuk<br />Dedeee kuhh</h1>
+        <div class="envelope-wrap" aria-hidden="true">
+          <div class="envelope"></div>
+          <div class="flap"></div>
+          <div class="heart-seal">♥</div>
+        </div>
+        <p>Ada sesuatu yang spesial menunggumu. Buka surat kecil ini dan lihat kejutan ulang tahunmu. ♡</p>
+        <button class="primary-btn" id="openLetter" type="button">Buka suratnya ♡</button>
+      </div>
+    </section>
+
+    <section class="screen" id="cakeScreen">
+      <div class="sparkle-bg" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>♡</span></div>
+      <div class="cake-stage">
+        <div class="eyebrow">Make a wish</div>
+        <h2>Kue spesial untukmu!</h2>
+        <p class="hint">Pejamkan mata, buat satu harapan, lalu klik tombol di bawah untuk meniup lilinnya.</p>
+        <div class="cake-scene" aria-label="Kue ulang tahun dengan satu lilin menyala">
+          <div class="cake-glow"></div>
+          <div class="cake">
+            <div class="candle" id="candle">
+              <div class="wick"></div>
+              <div class="flame" id="flame"></div>
+            </div>
+            <div class="cake-top"></div>
+            <div class="icing"></div>
+            <div class="cake-body"></div>
+            <i class="sprinkle s1"></i><i class="sprinkle s2"></i><i class="sprinkle s3"></i><i class="sprinkle s4"></i><i class="sprinkle s5"></i>
+            <div class="cake-base"></div>
+          </div>
+        </div>
+        <div class="cake-actions">
+          <button class="primary-btn" id="blowCandle" type="button">Tiup lilinnya! ✨</button>
+          <p id="cakeMessage" aria-live="polite">Semoga harapan baikmu segera terwujud.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="finalScreen">
+      <div class="sparkle-bg" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>♡</span></div>
+      <div class="final-card">
+        <div class="birthday-card">
+          <div class="eyebrow">Today is all about you</div>
+          <div class="photo-frame">
+            <img id="birthdayPhoto" src="foto.jpg" alt="Foto Dedeee kuhh" />
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <strong>Foto spesial ♡</strong>
+              <span>Pilih foto untuk ditampilkan di sini.</span>
+            </div>
+          </div>
+          <div class="eyebrow">A new chapter begins</div>
+          <h1>Happy Birthday,<br />Dedeee kuhh!</h1>
+          <div class="age">17 Tahun 🎂</div>
+          <p class="date-line">01 Januari 2010 — 01 Januari 2027</p>
+          <p class="wish">
+            Selamat ulang tahun, Dedeee kuhh! Semoga di usia 17 tahun ini, hari-harimu semakin dipenuhi kebahagiaan, kesehatan, dan hal-hal baik. Semoga semua impianmu perlahan menjadi nyata, setiap langkahmu diberi kemudahan, dan kamu selalu dikelilingi orang-orang yang menyayangimu. Tetap jadi pribadi yang ceria, kuat, dan istimewa. Hari ini adalah waktunya kamu bersinar! ♡
+          </p>
+          <div class="signature">With lots of wishes, ♡</div>
+          <div class="final-actions">
+            <label class="secondary-btn upload-label" for="photoPicker">Pilih / ganti foto</label>
+            <button class="secondary-btn" id="replayCake" type="button">Ulangi kejutan</button>
+            <input id="photoPicker" type="file" accept="image/*" />
+          </div>
+          <p class="tiny-note">Semoga hari ulang tahunmu seindah senyummu. ✨</p>
+        </div>
+        <div style="text-align:center">
+          <button class="firework-btn" id="fireworkButton" type="button">✦ Nyalakan kembang api! ✦</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const music = document.getElementById('birthdayMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const introScreen = document.getElementById('introScreen');
+    const cakeScreen = document.getElementById('cakeScreen');
+    const finalScreen = document.getElementById('finalScreen');
+    const flame = document.getElementById('flame');
+    const blowButton = document.getElementById('blowCandle');
+    const cakeMessage = document.getElementById('cakeMessage');
+    const photo = document.getElementById('birthdayPhoto');
+    const photoPlaceholder = document.getElementById('photoPlaceholder');
+    const photoPicker = document.getElementById('photoPicker');
+
+    // Browser sering memblokir autoplay bersuara. Musik dicoba saat halaman dibuka,
+    // lalu dicoba lagi ketika pengunjung melakukan klik pertama.
+    async function startMusic() {
+      try {
+        await music.play();
+        musicToggle.textContent = '♫ Musik: ON';
+      } catch (error) {
+        musicToggle.textContent = '♫ Aktifkan musik';
+      }
+    }
+    startMusic();
+    document.addEventListener('pointerdown', () => {
+      if (music.paused) startMusic();
+    }, { once: true });
+
+    musicToggle.addEventListener('click', async () => {
+      if (music.paused) {
+        await startMusic();
+      } else {
+        music.pause();
+        musicToggle.textContent = '♫ Musik: OFF';
+      }
+    });
+
+    function showScreen(screen) {
+      [introScreen, cakeScreen, finalScreen].forEach(item => item.classList.remove('active'));
+      screen.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('openLetter').addEventListener('click', () => {
+      startMusic();
+      showScreen(cakeScreen);
+    });
+
+    blowButton.addEventListener('click', () => {
+      if (flame.classList.contains('off')) return;
+      flame.classList.add('off');
+      blowButton.disabled = true;
+      blowButton.textContent = 'Lilin sudah ditiup ♡';
+      cakeMessage.textContent = 'Yeay! Semoga semua harapan baikmu terkabul. ♡';
+      setTimeout(() => {
+        showScreen(finalScreen);
+        burstMany(7);
+      }, 1300);
+    });
+
+    document.getElementById('replayCake').addEventListener('click', () => {
+      flame.classList.remove('off');
+      blowButton.disabled = false;
+      blowButton.textContent = 'Tiup lilinnya! ✨';
+      cakeMessage.textContent = 'Semoga harapan baikmu segera terwujud.';
+      showScreen(cakeScreen);
+    });
+
+    photo.addEventListener('error', () => {
+      photo.style.display = 'none';
+      photoPlaceholder.style.display = 'flex';
+    });
+    photoPicker.addEventListener('change', event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        photo.src = e.target.result;
+        photo.style.display = 'block';
+        photoPlaceholder.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Efek kembang api menggunakan canvas, tanpa library tambahan.
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationRunning = false;
+    function resizeCanvas() {
+      const ratio = Math.max(1, window.devicePixelRatio || 1);
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function burst(x, y) {
+      const hue = Math.floor(Math.random() * 360);
+      const count = 85;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * .08;
+        const speed = 1.4 + Math.random() * 4.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 55 + Math.random() * 35,
+          maxLife: 90,
+          size: 1.5 + Math.random() * 2.3,
+          hue: (hue + Math.random() * 45) % 360
+        });
+      }
+      if (!animationRunning) {
+        animationRunning = true;
+        requestAnimationFrame(animateFireworks);
+      }
+    }
+    function burstMany(amount = 5) {
+      for (let i = 0; i < amount; i++) {
+        setTimeout(() => {
+          burst(
+            window.innerWidth * (.15 + Math.random() * .7),
+            window.innerHeight * (.12 + Math.random() * .48)
+          );
+        }, i * 230);
+      }
+    }
+    function animateFireworks() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= .985;
+        p.vy = p.vy * .985 + .035;
+        p.life -= 1;
+        const alpha = Math.max(0, p.life / p.maxLife);
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${p.hue}, 100%, 66%, ${alpha})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = `hsla(${p.hue}, 100%, 65%, ${alpha})`;
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      if (particles.length) requestAnimationFrame(animateFireworks);
+      else animationRunning = false;
+    }
+    document.getElementById('fireworkButton').addEventListener('click', () => burstMany(9));
+  </script>
+</body>
+</html>
